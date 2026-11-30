@@ -37,9 +37,9 @@ PARAMETERS = {
                 "Notebook: 1,000 (grid searched 500 and 1,000).",
     },
     "min_child_samples": {
-        "label": "Minimum rows per leaf", "type": "int", "default": 20, "min": 1,
+        "label": "Minimum rows per leaf", "type": "int", "default": 5, "min": 1,
         "help": "Stops leaf-wise trees from chasing tiny groups. Raise it for small or noisy data. "
-                "Notebook: 20 (grid searched 5, 20, 50).",
+                "Notebook: 5 (grid searched 5, 20, 50).",
     },
     "subsample": {
         "label": "Share of rows each tree sees", "type": "float", "default": 0.8, "min": 0.01, "max": 1.0,
