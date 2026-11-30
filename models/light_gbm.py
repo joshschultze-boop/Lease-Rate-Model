@@ -21,12 +21,12 @@ SEED_USED_FOR = "the random rows (row share) and predictors (predictor share) ea
 
 PARAMETERS = {
     "num_leaves": {
-        "label": "Maximum leaves per tree", "type": "int", "default": 31, "min": 2,
+        "label": "Maximum leaves per tree", "type": "int", "default": 30, "min": 2,
         "help": "LightGBM's main complexity setting. More leaves capture more detail but overfit more easily. "
-                "Notebook: 31 (grid searched 15, 31, 63).",
+                "Notebook: 30.",
     },
     "learning_rate": {
-        "label": "Learning rate", "type": "float", "default": 0.05, "min": 0.001, "max": 1.0, "step": 0.01,
+        "label": "Learning rate", "type": "float", "default": 0.10, "min": 0.001, "max": 1.0, "step": 0.01,
         "format": "%.3f",
         "help": "How much each tree's correction counts. Smaller steps need more trees. "
                 "Notebook: 0.05 (grid searched 0.03, 0.05, 0.1).",
