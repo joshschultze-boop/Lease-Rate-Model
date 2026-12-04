@@ -28,7 +28,7 @@ from cleaning.functions import (
     rent_fill,
     standardize_zoning_character,
 )
-from cleaning.template import add_entries_to_excel
+from cleaning.template import StepNote, add_entries_to_excel, standardize_choice_columns
 
 
 # ---------------------------------------------------------------------
@@ -69,10 +69,12 @@ ADJUST_YARD = "Adjust yard size for building footprint"
 LEASE_BCR = "Lease building coverage ratio (Lease BCR)"
 PROPERTY_BCR = "Property building coverage ratio (Property BCR)"
 STANDARDIZE_ZONING = "Standardize zoning codes"
+STANDARDIZE_CHOICES = "Standardize Lease Type and NNN (as the entry form's dropdown options)"
 
 ALL_STEPS = [
     CLEAN_TEXT, BUILD_FULL_ADDRESS, SHARE_COORDINATES, GEOCODE, CBSA_BY_CITY, CBSA_BY_COUNTY, ANNUAL_RENT,
     HIGHWAY_DISTANCE, SHARE_PROPERTY_INFO, CAP_SIZES, ADJUST_YARD, LEASE_BCR, PROPERTY_BCR, STANDARDIZE_ZONING,
+    STANDARDIZE_CHOICES,
 ]
 
 
@@ -141,6 +143,8 @@ def run_steps(path, sheet, chosen_steps, settings):
             try:
                 cleaning_function(**arguments)
                 report.append(("✅", step_name, ""))
+            except StepNote as note:   # the step finished, with something to point out
+                report.append(("ℹ️", step_name, str(note)))
             except Exception as error:
                 report.append(("⚠️", step_name, str(error)))
 
@@ -218,6 +222,11 @@ def run_steps(path, sheet, chosen_steps, settings):
         run_step(STANDARDIZE_ZONING, standardize_zoning_character, **file_args,
                  character=settings["zoning_character"])
 
+    # 15. Lease Type and NNN as the entry form's dropdown options ("NEW" -> "New", "Y" -> "Yes"), so
+    #     uploaded and typed-in rows, in training and test data, give the models the same categories.
+    if STANDARDIZE_CHOICES in chosen_steps:
+        run_step(STANDARDIZE_CHOICES, standardize_choice_columns, **file_args)
+
     return report
 
 
@@ -226,9 +235,11 @@ def run_steps(path, sheet, chosen_steps, settings):
 # ---------------------------------------------------------------------
 
 def show_report(report):
-    """One line per step. Problems are shown as warnings, keeping the error's line breaks."""
+    """One line per step. Problems are shown as warnings and notes as info boxes, keeping their line breaks."""
     for icon, step_name, error_message in report:
-        if error_message:
+        if icon == "ℹ️":
+            st.info(f"**{step_name}** finished, with a note:  \n" + error_message.replace("\n", "  \n"), icon=icon)
+        elif error_message:
             st.warning(f"**{step_name}** didn't finish:  \n" + error_message.replace("\n", "  \n"), icon=icon)
         else:
             st.write(f"{icon} {step_name}")
