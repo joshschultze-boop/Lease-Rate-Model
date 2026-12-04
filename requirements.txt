@@ -8,3 +8,5 @@ scikit-learn>=1.2
 abess>=0.4.7
 pygam>=0.9
 tensorflow-cpu>=2.16
+catboost>=1.2.10
+lightgbm>=4.0
