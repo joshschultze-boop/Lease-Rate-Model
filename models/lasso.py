@@ -19,7 +19,7 @@ SEED_USED_FOR = "the random coefficient update order"
 
 PARAMETERS = {
     "alpha": {
-        "label": "Alpha (L1 penalty)", "type": "float", "default": 325, "min": 0.0, "step": 1.0,
+        "label": "Alpha (L1 penalty)", "type": "float", "default": 625, "min": 0.0, "step": 1.0,
         "format": "%.4f",
         "help": "Higher values keep fewer predictors. Notebook: 325, the lowest RMSE in your grid search.",
     },
