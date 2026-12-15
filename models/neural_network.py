@@ -55,7 +55,7 @@ PARAMETERS = {
         "help": "Adam optimizer step size. Notebook: 0.0005.",
     },
     "batch_size": {
-        "label": "Batch size", "type": "int", "default": 10, "min": 1,
+        "label": "Batch size", "type": "int", "default": 20, "min": 1,
         "help": "Training rows per weight update. Notebook: 10.",
     },
     "alpha": {
