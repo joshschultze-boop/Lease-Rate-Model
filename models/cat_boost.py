@@ -26,19 +26,19 @@ PARAMETERS = {
                 "Notebook: 6 (grid searched 4 to 10).",
     },
     "learning_rate": {
-        "label": "Learning rate", "type": "float", "default": 0.05, "min": 0.001, "max": 1.0, "step": 0.01,
+        "label": "Learning rate", "type": "float", "default": 0.05, "min": 0.01, "max": 1.0, "step": 0.01,
         "format": "%.3f",
         "help": "How much each tree's correction counts. Smaller steps need more iterations. "
                 "Notebook: 0.05 (grid searched 0.03, 0.05, 0.1).",
     },
     "l2_leaf_reg": {
-        "label": "L2 leaf regularization", "type": "float", "default": 3.0, "min": 0.0, "step": 0.5,
+        "label": "L2 leaf regularization", "type": "float", "default": 1.0, "min": 0.0, "step": 0.5,
         "format": "%.2f",
         "help": "Shrinks each tree's predictions toward 0. Higher values are more conservative. "
                 "Notebook: 3 (grid searched 1, 3, 10).",
     },
     "iterations": {
-        "label": "Iterations (number of trees)", "type": "int", "default": 750, "min": 1,
+        "label": "Iterations (number of trees)", "type": "int", "default": 1000, "min": 1,
         "help": "Works with the learning rate: a lower rate needs more trees. "
                 "Notebook: 1,000 (grid searched 500 and 1,000).",
     },
