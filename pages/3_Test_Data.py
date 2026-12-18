@@ -185,6 +185,10 @@ if st.button("Run cleaning and preprocessing", type="primary", disabled=property
         "removed": removed,
         "flagged": flagged,
         "start_date": preprocessing_settings["start_date"],
+        # The steps that made this test data. The Predictions page saves them with a model (section 6),
+        # so the prediction site prepares a property exactly like this page did.
+        "recipe": {"cleaning_steps": cleaning_choices, "cleaning_settings": cleaning_settings,
+                   "preprocessing_steps": preprocessing_choices, "preprocessing_settings": preprocessing_settings},
     }
     st.rerun()  # Refresh so the "Test data in memory" message at the top shows the new data.
 

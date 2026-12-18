@@ -6,6 +6,7 @@
 #   4.   Choose the random seed (one for every model), a model, and its parameters, then fit and predict
 #   5.   Results: each property's Full Address with its predicted rent (in $), errors (when the test data
 #        has actual rent), column weights (linear models), column checkboxes, and a download
+#   6.   Save the fitted model as a file for the prediction site (models/saving.py)
 #
 # Preparing the data and fitting happen in models/shared.py, the same way for every model.
 # The models are listed in models/__init__.py. Adding a model doesn't change this page.
@@ -17,7 +18,7 @@ import secrets
 import pandas as pd
 import streamlit as st
 
-from models import MODELS
+from models import MODELS, saving
 from models.shared import add_error_columns, calculate_metrics, numbers_where_possible, read_csv_as_text, run_model
 
 st.set_page_config(page_title="Predictions", page_icon="🔮", layout="wide")
@@ -281,8 +282,9 @@ def fit_and_save(choices):
         with st.spinner(f"Fitting {choices['model_name']}..."):
             # A new random seed comes from the operating system, so it isn't affected by any seed set earlier.
             seed = choices["typed_seed"] if choices["typed_seed"] is not None else secrets.randbelow(2**32)
-            fit = run_model(model, choices["parameters"], choices["training"], test, choices["numerical"],
-                            choices["dates"], choices["categorical"], target, choices["min_frequency"], seed)
+            with saving.keep_fit(model) as kept:   # keeps the fitted model so section 6 can save it
+                fit = run_model(model, choices["parameters"], choices["training"], test, choices["numerical"],
+                                choices["dates"], choices["categorical"], target, choices["min_frequency"], seed)
     except Exception as error:
         st.error(f"The model couldn't be fit: {error}")
         return
@@ -322,6 +324,7 @@ def fit_and_save(choices):
         "target": target,
         "run_id": secrets.token_hex(4),   # gives this run's widgets their own keys
         "min_frequency": choices["min_frequency"],
+        "saving": saving.saveable_fit(kept, model, choices, seed, fit),   # for section 6
         "summary": (
             f"From the last run: **{choices['model_name']}** ("
             + ", ".join(f"{model.PARAMETERS[name]['label']} = "
@@ -487,3 +490,4 @@ choices = choose_data_and_model()
 if choices is not None and choices["run_clicked"]:
     fit_and_save(choices)
 show_results()
+saving.show_save_section(st.session_state.get("prediction_result"))
