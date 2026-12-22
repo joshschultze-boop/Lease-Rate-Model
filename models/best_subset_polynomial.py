@@ -28,7 +28,7 @@ PARAMETERS = {
                 "Notebook: 2, the lowest RMSE in your grid search.",
     },
     "support_size": {
-        "label": "Support size (number of terms kept)", "type": "int", "default": 13, "min": 0,
+        "label": "Support size (number of terms kept)", "type": "int", "default": 9, "min": 0,
         "help": "Counts each polynomial term and one-hot column separately. Notebook: chosen inside each fit by "
                 "cross-validation, from 0 up to max_selected_terms; 7 was the lowest-RMSE maximum in your grid search.",
     },
